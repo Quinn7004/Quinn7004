@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>逐句对照阅读 · 演示版</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:4vw;background:#f6f6f2;color:#202d30;font:15px/1.6 system-ui,sans-serif}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #cdd6d2;padding-bottom:14px}b{color:#10665b;letter-spacing:.08em}small,footer{color:#546966}h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.04em;margin:28px 0 4px}p{margin:0 0 18px;color:#536361}button,select,textarea{font:inherit;background:white;color:inherit;border:1px solid #cbd6d1;padding:7px 12px;border-radius:8px;cursor:pointer}button:hover,button.on{background:#e2f1e9;color:#17594f}button.primary{background:#155e55;color:white}article{background:white;margin:14px 0;border:1px solid #dce2dc;border-radius:14px;padding:18px}article:hover,article:focus-within{border-color:#78a99b}section{display:grid;grid-template-columns:1fr 1fr;gap:32px}aside{display:flex;align-items:center;gap:6px;margin-top:14px}aside button{font-size:13px;padding:5px 10px}aside small{margin-right:auto}.en{font:20px/1.5 Georgia,serif;margin:7px 0 10px;overflow-wrap:anywhere;white-space:pre-wrap}em{font-style:normal;color:#b3312e;background:#fff0eb}textarea{width:100%;cursor:text;min-height:90px;margin:7px 0}details{margin:14px 0}summary{cursor:pointer;color:#186358}footer{justify-content:space-between;font-size:13px}#count{margin-right:auto}dialog{width:min(90%,650px);border:0;border-radius:14px}dialog textarea{height:45vh}dialog::backdrop{background:#1236}
+@media(max-width:680px){section{grid-template-columns:1fr;gap:14px}section div+div{border-top:1px solid #eee;padding-top:12px}article{padding:14px}aside{flex-wrap:wrap}.en{font-size:18px}button,select{font-size:14px}}
+</style>
+<style>
+body{background:#fff;color:#192c41;font-family:"Songti SC","SimSun",serif;max-width:1190px;padding:3vw}header,nav,button,select,small,b,summary,footer,textarea{font-family:system-ui,sans-serif}header{border-color:#243f58}b,summary,a{color:#265373}h1{font:normal clamp(26px,3.4vw,40px)/1.14 Georgia,serif;letter-spacing:-.025em;max-width:920px;margin:24px 0 10px}article{margin:0;border-radius:0;border:0;border-bottom:1px solid #ccd4da;padding:20px 8px}nav{background:#f2f5f7;padding:12px;border-top:2px solid #2c4b66}button,select{font-size:14px;border-radius:4px}button.primary,button.on{background:#234c69;color:white}p{margin:8px 0 16px}footer{margin:18px 0}section>div{min-width:0;overflow-wrap:anywhere}section>div+div{border-left:1px solid #d9e0e5;padding-left:20px}section{gap:20px}.en{font-size:19px}aside{flex-wrap:wrap}aside small{color:#8a482e}del{color:#92554b;background:#fbf1ec}#form{padding:12px;background:#f3f6f8}
+@media(max-width:680px){section>div+div{border-left:none;padding-left:0}.en{font-size:18px}article{padding:18px 0}body{padding:16px}}
+</style>
+<header><b>Parallel Reader　/　学术审校</b><button id="custom">对照自己的文本</button></header>
+<div hidden id="form">分别粘贴原稿和 AI 改稿，每行一个对应句段。只在当前页面处理，切换会清除当前批注。<textarea placeholder="原稿" aria-label="原稿"></textarea><textarea placeholder="AI 改稿" aria-label="AI 改稿"></textarea><button id="apply">开始对照</button><span id="err"></span></div>
+<h1>Global Monthly Water Scarcity: Blue Water Footprints versus Blue Water Availability</h1>
+<div id="ref"><small>Hoekstra AY, Mekonnen MM, Chapagain AK, Mathews RE & Richter BD　·　PLOS ONE 7(2), e32688　·　2012　·　<a href="https://doi.org/10.1371/journal.pone.0032688" target="_blank" rel="noopener noreferrer">查看论文 ↗</a>　·　CC BY</small>
+</div>
+<nav><select id="part" aria-label="筛选"><option>全部句段</option><option>待审校</option><option>已确认</option></select><button id="stars">☆ 只看标星</button><small id="count"></small><button id="undo">恢复论文示例</button><button class="primary" id="out">导出已确认稿</button></nav>
+<main></main><footer>红色为新增或替换词，中文仅供初始对照。编辑后请重新确认。<span>本地演示 · 无在线模型 · 刷新即清空</span></footer>
+<dialog><b>已确认句段 · 仅复制以下内容</b><textarea readonly aria-label="修订稿"></textarea><button id="copy">复制全文</button> <button id="close">关闭</button></dialog>
+<script>
+let data=[
+["We analyzed 405 river basins for the period 1996–2005.","We analyzed 405 rivers for the period 1996–2005.","研究分析了 1996—2005 年的 405 个流域。","研究分析了 1996—2005 年的 405 条河流。","river basin 是流域，river 是河流。两者的空间范围不同，建议保留原文。"],
+["severe water scarcity during at least one month of the year","severe water scarcity throughout the year","一年中至少有一个月严重缺水。","全年严重缺水。","at least one month 不能改成全年。原文在此处仅摘录关键短语。"],
+["The study measured water scarcity monthly and considered the water needed to sustain ecosystems.","The study assessed water scarcity each month and accounted for ecological flow needs.","研究按月评估缺水状况，并考虑维持生态系统所需的水量。","研究每月评估缺水状况，并考虑生态流量需求。","这处表达更简洁，保留了时间尺度与生态需水两个条件。可以确认改稿。"],
+["The authors estimated the blue water footprint using consumptive water use.","The authors estimated the blue water footprint using total water withdrawals.","作者依据消耗性用水估算蓝水足迹。","作者依据取水总量估算蓝水足迹。","取水后可能有一部分水回到水体。论文摘要特意区分了耗水与取水，建议保留左栏表述。"]];
+let demo=true;
+const $=s=>document.querySelector(s), el=(p,t,s,c)=>{let e=document.createElement(t);e.textContent=s??'';e.className=c||'';p.append(e);return e};
+let state=[],only=false;
+function diff(p,a,b){
+let tok=v=>v.match(/[\u3400-\u9fff]|\s+|[^\u3400-\u9fff\s]+/g)||[],x=tok(a),y=tok(b);if(x.length*y.length>350000){el(p,a===b?'span':'em',b);return}let m=x.map(()=>Array(y.length+1).fill(0));m.push(Array(y.length+1).fill(0));
+for(let i=x.length-1;i>=0;i--)for(let j=y.length-1;j>=0;j--)m[i][j]=x[i]===y[j]?1+m[i+1][j+1]:Math.max(m[i+1][j],m[i][j+1]);
+let i=0,j=0;while(j<y.length){if(i<x.length&&x[i]===y[j]){p.append(y[j++]);i++}else if(i<x.length&&m[i+1][j]>m[i][j+1])i++;else el(p,'em',y[j++])}
+}
+function render(){
+let main=$('main'),n=0,h=$('#part').selectedIndex;main.replaceChildren();
+data.forEach(([a,b,c,d,r],i)=>{
+let s=state[i]??={text:b,note:'',star:false};if((h&&h!==(s.ok?2:1))||(only&&!s.star))return;n++;
+let card=el(main,'article'),row=el(card,'section'),left=el(row,'div'),right=el(row,'div');
+el(left,'b',String(i+1).padStart(2,'0')+'　'+(demo?(i<2?'摘要节选':'论文转述'):'原稿'));el(left,'div',a,'en');el(left,'span',c);
+el(right,'b',s.ok?'已确认稿':'AI 改稿');let line=el(right,'div','','en');diff(line,a,s.text);el(right,'span',s.text===b?d:s.text===a?c:'');
+let reason=el(card,'details');reason.hidden=!demo;el(reason,'summary','查看核对依据');el(reason,'span',r);
+let bar=el(card,'aside');el(bar,'small',s.ok?'✓ 已确认':'待审校');
+const btn=(label,f)=>el(bar,'button',label).onclick=f;
+btn(s.star?'★ 已标星':'☆ 标星',()=>{s.star=!s.star;render()});
+let note=el(card,'textarea');note.placeholder='写下你的批注…';note.value=s.note;note.hidden=!s.note;note.oninput=()=>s.note=note.value;
+btn('批注',()=>{note.hidden=!note.hidden;if(!note.hidden)note.focus()});
+btn('保留左栏',()=>{s.text=a;s.ok=true;render()});btn(s.ok?'撤销确认':'确认右栏',()=>{if(!s.text.trim())return;s.ok=!s.ok;render()});
+let edit=()=>{if(right.querySelector('textarea'))return;let t=el(right,'textarea');t.value=s.text;t.maxLength=1600;t.setAttribute('aria-label','修改英文');right.querySelector(':scope > span').textContent='';line.replaceWith(t);t.focus();t.oninput=()=>{s.text=t.value;s.ok=false};let done=el(right,'button','完成');done.onclick=render;t.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();render()}}};
+line.ondblclick=edit;btn('编辑',edit);
+});$('#count').textContent='已确认 '+state.filter(x=>x.ok).length+' / '+data.length;if(!n)el(main,'article','当前筛选下没有句段。')
+}
+$('#part').onchange=render;$('#stars').onclick=e=>{only=!only;e.currentTarget.classList.toggle('on',only);render()};
+$('#undo').onclick=()=>{if(confirm('恢复样文并清除本页批注？')){location.reload()}};
+$('#custom').onclick=()=>$('#form').hidden=!$('#form').hidden;
+$('#apply').onclick=()=>{let [a,b]=[...document.querySelectorAll('#form textarea')].map(t=>t.value.trim().split(/\n/).map(x=>x.trim()).filter(Boolean));if(!a.length||a.length!==b.length||a.length>100||[...a,...b].some(x=>x.length>1600))return $('#err').textContent=' 请确保两侧非空、行数一致，最多 100 行，每行不超过 1600 字。';data=a.map((v,i)=>[v,b[i],'','','']);demo=false;state=[];only=false;$('#stars').classList.remove('on');$('#part').selectedIndex=0;$('#form').hidden=true;$('#ref').hidden=true;$('h1').textContent='Manuscript review';render()};
+$('#out').onclick=()=>{let rows=state.filter(s=>s.ok);$('dialog textarea').value=rows.length?rows.map(s=>s.text.trim()).join('\n\n')+(demo?'\n\nAdapted from Hoekstra et al. (2012), PLOS ONE. https://doi.org/10.1371/journal.pone.0032688 · CC BY':''):'';$('dialog textarea').placeholder='请先保留左栏或确认右栏。';$('#copy').disabled=!rows.length;$('#copy').textContent='复制全文';$('dialog').showModal()};
+$('#copy').onclick=()=>{let t=$('dialog textarea');t.select();$('#copy').textContent=document.execCommand('copy')?'已复制':'请手动复制'};$('#close').onclick=()=>$('dialog').close();render()
+</script></html>
+
