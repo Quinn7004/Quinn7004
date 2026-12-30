@@ -1,4 +1,4 @@
-<h1>孙晴的 AI 作品集</h1><p><a href="https://quinn7004.github.io/Quinn7004/">浏览网页版 ↗</a>　 ·　5 个实习应用　 ·　2 款工具　 ·　2 个交互作品</p><table><tr><td><a href="#office"><b>AI 流程自动化</b></a></td><td>证明材料自动归档、企业信息智能搜集、评估报告自动生成、个性化咨询助手、合同与回款管理流程优化</td></tr><tr><td><a href="#design"><b>产品设计</b></a></td><td>个人效率工作台、中英对比阅读器</td></tr><tr><td><a href="#creative"><b>创意交互</b></a></td><td>人大苏州校区 · 3D 魔法学院、折纸地球</td></tr></table>
+<h1>Qing的 AI 作品集</h1><p><a href="https://quinn7004.github.io/Quinn7004/">浏览网页版 ↗</a>　 ·　5 个实习应用　 ·　2 款工具　 ·　2 个交互作品</p><table><tr><td><a href="#office"><b>AI 流程自动化</b></a></td><td>证明材料自动归档、企业信息智能搜集、评估报告自动生成、个性化咨询助手、合同与回款管理流程优化</td></tr><tr><td><a href="#design"><b>产品设计</b></a></td><td>个人效率工作台、中英对比阅读器</td></tr><tr><td><a href="#creative"><b>创意交互</b></a></td><td>人大苏州校区 · 3D 魔法学院、折纸地球</td></tr></table>
 
 <a id="office"></a><h2>01　AI 流程自动化</h2>
 
